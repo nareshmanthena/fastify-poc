@@ -1,4 +1,4 @@
-// src/users/users.controller.ts
+
 import {
   Controller,
   Get,
@@ -16,7 +16,10 @@ import type { User } from './interface/user.interface';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('users')
-@Controller('users')
+@Controller({
+  path: 'users',
+  version: '1',
+})
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
@@ -50,3 +53,5 @@ export class UsersController {
     return this.usersService.remove(id);
   }
 }
+
+

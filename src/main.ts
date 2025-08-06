@@ -4,10 +4,11 @@ import {
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
 import cors from '@fastify/cors';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { VersioningType } from '@nestjs/common';
 
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   // const app = await NestFactory.create(AppModule); // Express.js
@@ -15,6 +16,10 @@ async function bootstrap() {
     AppModule,
     new FastifyAdapter()
   );
+  app.enableVersioning({
+  type: VersioningType.URI, // or VersioningType.HEADER, VersioningType.MEDIA_TYPE
+  defaultVersion: '1',
+});
 
   const config = new DocumentBuilder()
     .setTitle('Users API')
@@ -23,7 +28,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api-doc', app, document);
+  SwaggerModule.setup('v1/doc', app, document);
   
    await app.register(cors, {
     origin: '*', // change for production
